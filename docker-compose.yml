@@ -24,8 +24,12 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+    environment:
+      MLFLOW_AUTH_CONFIG_PATH: /mlflow-auth/basic_auth.ini
+      MLFLOW_FLASK_SERVER_SECRET_KEY: ${MLFLOW_FLASK_SERVER_SECRET_KEY}
     command: >
       mlflow server
+      --app-name basic-auth
       --backend-store-uri postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/mlflowdb
       --default-artifact-root /mlartifacts
       --host 0.0.0.0
@@ -34,6 +38,7 @@ services:
       - "127.0.0.1:5000:5000"
     volumes:
       - ./mlartifacts:/mlartifacts
+      - ./auth:/mlflow-auth
 
 volumes:
   mlflow-postgres-data:
