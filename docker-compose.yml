@@ -32,6 +32,8 @@ services:
       --app-name basic-auth
       --backend-store-uri postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/mlflowdb
       --default-artifact-root /mlartifacts
+      --allowed-hosts ${MLFLOW_FQDN},localhost,127.0.0.1
+      --cors-allowed-origins https://${MLFLOW_FQDN}
       --host 0.0.0.0
       --port 5000
     ports:
