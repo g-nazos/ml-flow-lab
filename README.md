@@ -17,9 +17,6 @@ POSTGRES_PASSWORD=changeme
 docker compose build
 docker compose up -d
 ```
-
-MLflow UI: http://127.0.0.1:5000
-
 ## Stop
 
 ```bash
